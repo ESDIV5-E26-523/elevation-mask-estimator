@@ -12,7 +12,7 @@ pip install -r requirements.txt
 
 Run the program:
 ```bash
-python mask-estimator.py
+python main.py
 ```
 
 In the program click on the points defining the bounding box of the perimeter that will block the antennas view of the sky.
