@@ -14,9 +14,14 @@ def save_lines(outfile: Path, lines: list[Line]):
         for l in lines:
             file.write(f"{l.start.x}:{l.start.y}:{l.end.x}:{l.end.y}:{l.height:.2f}\n")
 
+def save_antenna(outfile: Path, antenna: Point, height: float):
+    with open(outfile, "w") as file:
+        file.write(f"{antenna.x:.2f}:{antenna.y:.2f}:{height:.2f}\n")
+
 def save_all(outfolder: Path, state: AppState):
     save_points(outfolder / "points.txt", state.corners)
     save_lines(outfolder / "lines.txt", state.lines)
+    save_antenna(outfolder / "antenna.txt", state.antenna_pos, state.antenna_height)
 
 def load_points(infile: Path) -> list[Point]:
     points = []
@@ -38,9 +43,18 @@ def load_lines(infile: Path) -> list[Line]:
             lines.append(l)
     return lines
 
+def load_antenna(infile: Path) -> tuple[Point, float]:
+    with open(infile, "r") as file:
+        line = file.readlines()[0]
+        point = line.strip().split(":")
+        antenna = Point(float(point[0]), float(point[1]))
+        height = float(point[2])
+        return antenna, height
+
 def load_all(infolder: Path) -> AppState:
     state = AppState()
     state.corners = load_points(infolder / "points.txt")
     state.lines = load_lines(infolder / "lines.txt")
+    state.antenna_pos, state.antenna_height = load_antenna(infolder / "antenna.txt")
 
     return state

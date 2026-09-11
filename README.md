@@ -48,17 +48,19 @@ Whenever a second scaling point is placed, you will be prompted to enter the rea
 > The more precise this is, the better the accuracy of the elevation mask will be :)
 
 ### "s" - Save Outline
-Saves the current points and lines (including their heights) the following files:
+Saves the current antenna, points and lines (including their heights) the following files:
 - `corners.txt`
 - `lines.txt`
+- `antenna.txt`
 
 > [!TIP]
 > The height of multiple lines can easily be set by saving, editing the heights in file and then loading
 
 ### "l" - Load Outline
-Loads points and lines from the following files:
+Loads antenna, points and lines from the following files:
 - `corners.txt`
 - `lines.txt`
+- `antenna.txt`
 
 ### "c" - Calculate Elevation Mask
 Calculates and plots elevation mask based on the entered data.
