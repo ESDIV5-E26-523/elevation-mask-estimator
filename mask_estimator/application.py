@@ -47,9 +47,12 @@ class Application:
         if key == pygame.key.key_code("z"):
             self.state.scale_mode = not self.state.scale_mode
         if key == pygame.key.key_code("s"):
-            save_all(currentDir, self.model)
+            file = Path(self.gui.ask("save as file: ")).parts[-1]
+            save_all(currentDir / file, self.model)
         if key == pygame.key.key_code("l"):
-            self.model = load_all(currentDir)
+            file = Path(self.gui.ask("load file: ")).parts[-1]
+            if (currentDir / file).exists():
+                self.model = load_all(currentDir / file)
         if key == pygame.key.key_code("c"):
             self.result = elevation_mask(self.model, N_RAYS)
             if self.result is not None:

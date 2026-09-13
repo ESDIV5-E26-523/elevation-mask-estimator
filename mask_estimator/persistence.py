@@ -34,14 +34,14 @@ def decode_model(data: dict) -> Model:
         scale = data["scale"]
     )
 
-def save_all(outfolder: Path, model: Model):
+def save_all(outfile: Path, model: Model):
     serialized = json.dumps(dataclasses.asdict(model), indent=2)
-    with open(outfolder / "model.json", "w") as f:
+    with open(outfile, "w") as f:
         f.write(serialized)
 
-def load_all(infolder: Path) -> Model:
+def load_all(infile: Path) -> Model:
 
-    with open(infolder / "model.json", "r") as f:
+    with open(infile, "r") as f:
         serialized = f.read()
     deserialized = json.loads(serialized)
     return decode_model(deserialized)
