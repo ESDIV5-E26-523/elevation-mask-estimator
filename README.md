@@ -12,7 +12,7 @@ pip install -r requirements.txt
 
 Run the program:
 ```bash
-python mask-estimator.py
+python main.py
 ```
 
 In the program click on the points defining the bounding box of the perimeter that will block the antennas view of the sky.
@@ -21,6 +21,8 @@ The program has a few hotkeys, pressing them does different things:
 
 ### "r" - Reset
 Resets everything (hopefully)
+
+### "n" - start new polygon
 
 ### "d" - Debug
 Enter/exit Debug mode showing a lot of extra stuff
@@ -38,6 +40,7 @@ Clicking (the middle of) a line will open a prompt to enter the height of the li
 
 ### "a" - Antenna Placement
 Enter/exit Antenna placement mode, placing the antenna at the next clicked location.
+You will be promted to enter the antenna height after placing.
 The program will automatically exit antenna placement mode
 
 ### "z" - Set Scaling
@@ -48,17 +51,15 @@ Whenever a second scaling point is placed, you will be prompted to enter the rea
 > The more precise this is, the better the accuracy of the elevation mask will be :)
 
 ### "s" - Save Outline
-Saves the current points and lines (including their heights) the following files:
-- `corners.txt`
-- `lines.txt`
+Saves all model parameters to a json file.
+The program will prompt you to enter the name of a json file in the project folder to save to
 
 > [!TIP]
 > The height of multiple lines can easily be set by saving, editing the heights in file and then loading
 
 ### "l" - Load Outline
-Loads points and lines from the following files:
-- `corners.txt`
-- `lines.txt`
+Loads all model parameters from json file.
+The program will prompt you to enter the name of a json file in the project folder to load from
 
 ### "c" - Calculate Elevation Mask
 Calculates and plots elevation mask based on the entered data.
