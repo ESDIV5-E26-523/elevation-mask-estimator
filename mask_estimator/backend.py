@@ -108,7 +108,7 @@ def elevation_mask(model: Model, n_rays: int) -> Result:
         # Use trig to get the elevation angle (radians)
         height = heights[i] - model.antenna_height
         length = rays[i].length * model.scale
-        elevations.append(np.pi*0.5 - np.arctan(height/length))
+        elevations.append(np.arctan(height/length))
     result.elevation = elevations
     return result
 

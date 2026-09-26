@@ -4,6 +4,6 @@ __pycache__/
 *$py.class
 
 # generated files
-mask.csv
-polar.svg
+*.csv
+*.svg
 *.json*

@@ -99,6 +99,14 @@ class Gui:
         # Draw all rays
         for ray in result.ray:
             pygame.draw.line(surface=self.screen, color="red", start_pos=ray.start.coordinate(), end_pos=ray.end.coordinate())
+        ray = result.ray[0]
+        pygame.draw.line(surface=self.screen, color="green", start_pos=ray.start.coordinate(), end_pos=ray.end.coordinate())
+        text = self.font.render(f"{(ray.length*model.scale):.2f}", True, "black")
+        self.screen.blit(text, ray.center.coordinate())
+        ray = result.ray[len(result.ray)//2]
+        pygame.draw.line(surface=self.screen, color="green", start_pos=ray.start.coordinate(), end_pos=ray.end.coordinate())
+        text = self.font.render(f"{(ray.length*model.scale):.2f}", True, "black")
+        self.screen.blit(text, ray.center.coordinate())
 
         # todo: figure out a way to show polygon heights
 
