@@ -84,7 +84,7 @@ def plot_msk(
         subplot_kw={"projection": "polar"},
         figsize=(6,6),
     )
-    configure_polar(ax, azimuth, ele_deg, 90)
+    configure_polar(ax, azimuth, ele_deg, -90)
 
     if outfile:
         fig.savefig(outfile)
